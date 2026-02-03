@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pot</title>
+
+  <!-- Telegram Web App SDK -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: #111;
+      overflow: hidden;
+    }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <!-- Здесь запускается твоя игра -->
+  <iframe
+    src="Pot.html"   <!-- имя твоего экспортированного файла из TurboWarp -->
+    allow="autoplay *; fullscreen *; gamepad *; clipboard-read; clipboard-write">
+  </iframe>
+
+  <script>
+    // Инициализация WebApp Telegram
+    const tg = window.Telegram.WebApp;
+    tg.expand();     // разворачивает окно на всю высоту
+    tg.ready();      // сообщает Телеграму, что страница готова
+    tg.setHeaderColor("secondary"); // автоматическая тема
+
+    // Пример: кнопка Telegram снизу (можно удалить)
+    tg.MainButton.setText("Начать игру 🕹️");
+    tg.MainButton.onClick(() => {
+      const frame = document.querySelector("iframe");
+      frame.contentWindow.postMessage({ cmd: "start" }, "*");
+      tg.MainButton.hide();
+    });
+    tg.MainButton.show();
+  </script>
+</body>
+</html>
